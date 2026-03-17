@@ -1,0 +1,33 @@
+{
+  "name": "stock-cached-api",
+  "version": "1.0.0",
+  "description": "Yahoo Finance API proxy with PostgreSQL caching and background sync",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --watch src/index.ts",
+    "dev:bun": "bun --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun dist/index.js",
+    "start:node": "tsx src/index.ts",
+    "db:generate": "npx prisma generate",
+    "db:migrate": "npx prisma migrate deploy",
+    "db:migrate:dev": "npx prisma migrate dev",
+    "db:push": "npx prisma db push",
+    "db:studio": "npx prisma studio"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@prisma/client": "^6.5.0",
+    "hono": "^4.7.0",
+    "node-cron": "^3.0.3",
+    "pino": "^9.6.0",
+    "yahoo-finance2": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/node-cron": "^3.0.11",
+    "prisma": "^6.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0"
+  }
+}

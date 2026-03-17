@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Ticker {
+  id             Int       @id @default(autoincrement())
+  symbol         String    @unique
+  currency       String    @default("USD")
+  exchangeName   String    @default("")
+  instrumentType String    @default("EQUITY")
+  regularMarketPrice Float?
+  previousClose  Float?
+  lastSyncAt     DateTime?
+  syncStatus     String    @default("pending") // pending | syncing | ok | error
+  syncError      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  prices         Price[]
+
+  @@map("tickers")
+}
+
+model Price {
+  id        Int      @id @default(autoincrement())
+  tickerId  Int
+  ticker    Ticker   @relation(fields: [tickerId], references: [id], onDelete: Cascade)
+  symbol    String
+  interval  String   // "1h", "1d", "1wk", "1mo"
+  timestamp Int      // Unix timestamp
+  open      Float
+  high      Float
+  low       Float
+  close     Float
+  adjClose  Float
+  volume    BigInt
+  createdAt DateTime @default(now())
+
+  @@unique([symbol, interval, timestamp])
+  @@index([symbol, interval, timestamp])
+  @@map("prices")
+}

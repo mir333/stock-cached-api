@@ -1,0 +1,5 @@
+.claude-ui
+node_modules/
+dist/
+.env
+*.log
